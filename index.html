@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe5ef">
+  <title>A Little Sorry For You 💗</title>
+  <style>
+    :root {
+      --pink: #ffe5ef;
+      --deep: #d85f91;
+      --dark: #65384d;
+      --cream: #fffaf7;
+      --soft: #fff0f5;
+      --shadow: 0 12px 35px rgba(164, 76, 113, .13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--dark);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, #fff 0 3px, transparent 4px),
+        radial-gradient(circle at 88% 22%, #fff 0 4px, transparent 5px),
+        linear-gradient(145deg, #fff4f8, #ffe5ef 55%, #fff7f2);
+      background-size: 90px 90px, 120px 120px, auto;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    button { font: inherit; }
+    .page { width: min(920px, 92%); margin: auto; padding: 26px 0 60px; }
+    .hero, .panel {
+      background: rgba(255,250,247,.88);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 5vw, 42px);
+      text-align: center;
+      margin: 20px 0;
+    }
+    .hero { min-height: 610px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .eyebrow { color: var(--deep); font-size: .85rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; }
+    h1 { font-size: clamp(2.2rem, 7vw, 4rem); margin: 12px 0; color: #bd4f7e; line-height: 1.08; }
+    h2 { color: #bd4f7e; font-size: clamp(1.55rem, 4vw, 2.2rem); margin: 0 0 12px; }
+    p { line-height: 1.75; }
+    .intro { max-width: 560px; font-size: 1.05rem; }
+    .btn {
+      border: 0; border-radius: 999px; padding: 13px 23px; margin: 8px 5px;
+      color: white; background: linear-gradient(135deg, #e77ca7, #cb5c8b);
+      box-shadow: 0 7px 16px rgba(203,92,139,.22); cursor: pointer;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .btn:active { transform: scale(.97); }
+    .btn.secondary { background: #f4d3e0; color: #7b405a; box-shadow: none; }
+    .btn:focus-visible { outline: 3px solid #9d3f6b; outline-offset: 3px; }
+    .teddy-button { border: 0; background: transparent; cursor: pointer; padding: 8px; margin: 12px auto; }
+    .teddy-button:focus-visible { outline: 3px dashed var(--deep); border-radius: 24px; }
+    .teddy { width: 190px; height: 205px; position: relative; margin: 0 auto; animation: float 3s ease-in-out infinite; }
+    .ear { position: absolute; width: 65px; height: 65px; border-radius: 50%; background: #b98268; top: 8px; border: 5px solid #a96e59; }
+    .ear.left { left: 22px; } .ear.right { right: 22px; }
+    .ear:after { content:""; position:absolute; inset:13px; border-radius:50%; background:#e8b9a8; }
+    .head { position:absolute; width:150px; height:140px; border-radius:48% 48% 45% 45%; background:#c99479; border:5px solid #a96e59; top:30px; left:20px; z-index:1; }
+    .muzzle { position:absolute; width:72px; height:52px; background:#f1d4c5; border-radius:50%; left:34px; top:70px; }
+    .eye { position:absolute; width:9px; height:12px; border-radius:50%; background:#4b3030; top:58px; z-index:2; }
+    .eye.left { left:42px; } .eye.right { right:42px; }
+    .nose { position:absolute; width:17px; height:12px; border-radius:50%; background:#583a3a; top:82px; left:62px; z-index:3; }
+    .mouth { position:absolute; width:18px; height:10px; border-bottom:2px solid #583a3a; border-radius:50%; top:91px; left:61px; z-index:3; }
+    .blush { position:absolute; width:20px; height:11px; border-radius:50%; background:#e99ca9; top:88px; opacity:.8; z-index:2; }
+        .blush.left { left:17px; } .blush.right { right:17px; }
+    .body-bear { position:absolute; width:105px; height:75px; border-radius:48%; background:#c99479; border:5px solid #a96e59; bottom:0; left:43px; }
+    .heart { position:absolute; color:#e66f9e; font-size:37px; right:0; bottom:22px; z-index:4; transform:rotate(12deg); }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+    .speech { display:none; max-width:540px; margin: 8px auto 0; padding:16px 19px; border-radius:20px; background:#fff0f5; line-height:1.7; }
+    .speech.show { display:block; animation: pop .25s ease; }
+    @keyframes pop { from{opacity:0;transform:scale(.94)} to{opacity:1;transform:scale(1)} }
+    .apology { white-space: pre-line; max-width:720px; margin:20px auto 10px; font-size:1.02rem; line-height:1.9; }
+    .small-note { color:#95677b; font-size:.92rem; }
+    .game-area { min-height:210px; position:relative; overflow:hidden; border-radius:22px; background:#fff0f5; padding:16px; margin:20px 0 10px; }
+    .bubble {
+      position:absolute; border:2px solid white; border-radius:50%; width:48px; height:48px;
+      background:radial-gradient(circle at 30% 25%, #fff, #f6a9c7 65%, #e984b0);
+      cursor:pointer; box-shadow:0 4px 12px #e8a0bd66; animation: bob 2s ease-in-out infinite alternate;
+    }
+    .bubble:after { content:""; position:absolute; width:10px; height:10px; background:#fff9; border-radius:50%; top:8px; left:10px; }
+    @keyframes bob { to{ transform:translateY(-9px) rotate(8deg); } }
+    .score { font-weight:800; color:#bd4f7e; }
+    .compliment { min-height:58px; background:#fff0f5; border-radius:18px; padding:16px; margin:18px auto; max-width:620px; font-weight:700; }
+    .gift-box { width:125px; height:100px; margin:28px auto 18px; position:relative; cursor:pointer; }
+    .gift-base { position:absolute; width:125px; height:75px; background:#ed8db2; bottom:0; border-radius:8px; }
+    .gift-lid { position:absolute; width:139px; height:27px; background:#d96f9b; left:-7px; top:4px; border-radius:7px; transition:transform .45s ease; transform-origin:left bottom; }
+    .gift-ribbon { position:absolute; width:19px; height:100px; background:#fff0bd; left:53px; top:0; }
+    .gift-bow { position:absolute; width:35px; height:24px; border:8px solid #fff0bd; border-radius:50%; top:-17px; left:25px; transform:rotate(25deg); }
+    .gift-box.open .gift-lid { transform:translate(-12px,-35px) rotate(-25deg); }
+    .final-message { display:none; max-width:650px; margin:18px auto 0; padding:20px; border-radius:20px; background:#fff0f5; line-height:1.85; white-space:pre-line; }
+    .final-message.show { display:block; animation:pop .35s ease; }
+    .music-control { position:fixed; right:14px; bottom:14px; z-index:10; background:#fffaf7; color:#9d426c; border:1px solid #f0c8d8; border-radius:999px; padding:11px 15px; box-shadow:var(--shadow); cursor:pointer; }
+    .music-status { font-size:.78rem; color:#94677b; margin-top:5px; }
+    .footer { text-align:center; color:#a47789; font-size:.82rem; padding:12px; }
+    .hidden { display:none !important; }
+    @media (max-width:520px) {
+      .hero { min-height:560px; }
+      .teddy { transform:scale(.92); }
+      .panel { border-radius:23px; }
+      .music-control { right:10px; bottom:10px; }
+      }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <button class="music-control" id="musicButton" type="button" aria-label="Play background music">♫ Play music</button>
+  <audio id="backgroundMusic" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <main class="page">
+    <section class="hero" id="home">
+      <div class="eyebrow">a tiny little something</div>
+      <h1>A Little Sorry<br>For You 💗</h1>
+      <p class="intro">I made a tiny something for you. No big speech. Just a little softness for your day.</p>
+
+      <button class="teddy-button" id="teddyButton" type="button" aria-label="Tap the teddy to hear its message">
+        <div class="teddy" aria-hidden="true">
+          <div class="ear left"></div><div class="ear right"></div>
+          <div class="head">
+            <div class="eye left"></div><div class="eye right"></div>
+            <div class="muzzle"></div><div class="nose"></div><div class="mouth"></div>
+            <div class="blush left"></div><div class="blush right"></div>
+          </div>
+          <div class="body-bear"></div><div class="heart">♥</div>
+        </div>
+        <span class="small-note">Tap the teddy 🧸</span>
+      </button>
+      <div class="speech" id="teddySpeech" role="status">
+        It's an apology for cutest person i know !....and for what I did i want you to pls don't ruin your mood !!
+      </div>
+      <div style="margin-top:18px">
+        <button class="btn" id="startButton" type="button">Open your little surprise ✨</button>
+      </div>
+    </section>
+
+    <section class="panel" id="apology">
+      <div class="eyebrow">from me to you</div>
+      <h2>I'm genuinely sorry. 💗</h2>
+      <p class="apology">Yaar I'm so sorry, meri harkato se tu bohot hurt huii haii ik, aur maii khud ko justify nhii karunga as you said !...mai janta hu mai bohot bura hu aur meri over possessiveness sab galat hai aur i really don't know ki kab mai toxic bann gyaa I'm so sorry !!...ye pehli baar mujhe kisi ne kaha ki I'm toxic aur upar se apnii fav. person ko mene esa feel karwaya !!...saari galti meri haii aur maii sab manta hu !....pls try kar naa mujhe maaf karne ka 😭....pls apna mood kharab mat rakh 😓</p>
+      <p class="small-note">Take your time. You don't have to reply right away.</p>
+    </section>
+
+    <section class="panel" id="game">
+      <div class="eyebrow">a tiny break</div>
+      <h2>Pop the little bubbles! 🫧</h2>
+      <p>Tap as many bubbles as you can. Just a tiny, silly game.</p>
+      <div class="score">Popped: <span id="score">0</span></div>
+      <div class="game-area" id="gameArea" aria-label="Bubble popping game area"></div>
+      <button class="btn" id="newGameButton" type="button">Make new bubbles</button>
+      <p class="small-note" id="gameMessage" aria-live="polite">No timer, no pressure. Just pop!</p>
+    </section>
+    <section class="panel" id="compliments">
+      <div class="eyebrow">a few reminders</div>
+      <h2>Tu bohot samajhdar hai. 💗</h2>
+      <p class="small-note">Loyal bhi, trustworthy bhi — aur galti meri thi. I know I was wrong.</p>
+      <div class="compliment" id="complimentText" aria-live="polite">Tu bohot samajhdar hai. 💗</div>
+      <button class="btn" id="complimentButton" type="button">One more ✨</button>
+    </section>
+
+    <section class="panel" id="gift">
+      <div class="eyebrow">one last tiny thing</div>
+      <h2>A little gift for you 🎁</h2>
+      <p>Tap the gift whenever you want to open it.</p>
+      <button class="gift-box" id="giftButton" type="button" aria-label="Open the gift">
+        <span class="gift-base"></span><span class="gift-ribbon"></span>
+        <span class="gift-lid"></span><span class="gift-bow"></span>
+      </button>
+      <div class="final-message" id="finalMessage" role="status">Mai jaanta hu I don't deserve this but fir bhii besharmo ki tarah I'll request ki Pls ho sake toh maaf kar dena 😔....aur jo mene itna hurt kiyaa uska mujhe bohot regret hai bohot guilt hai i can't express it !</div>
+      <p class="small-note">Please take all the time and space you need. No reply is expected.</p>
+    </section>
+
+    <div class="footer">Made with a little care 🌷</div>
+  </main>
+
+  <script>
+    "use strict";
+
+    // Opening button: gently scrolls to the apology section.
+    const startButton = document.getElementById("startButton");
+    startButton.addEventListener("click", () => {
+      document.getElementById("apology").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Teddy speech: toggles on each tap.
+    const teddyButton = document.getElementById("teddyButton");
+    const teddySpeech = document.getElementById("teddySpeech");
+    teddyButton.addEventListener("click", () => {
+      teddySpeech.classList.toggle("show");
+      teddyButton.setAttribute("aria-expanded", teddySpeech.classList.contains("show") ? "true" : "false");
+    });
+
+    // Bubble game: every bubble is independently tappable; new game resets the score.
+    const gameArea = document.getElementById("gameArea");
+    const scoreElement = document.getElementById("score");
+    const gameMessage = document.getElementById("gameMessage");
+    let score = 0;
+    let bubbleId = 0;
+
+    function popBubble(event) {
+      event.currentTarget.remove();
+      score += 1;
+      scoreElement.textContent = String(score);
+      gameMessage.textContent = score === 10
+        ? "10 bubbles! You're a bubble-popping pro. 🫧"
+        : "Pop! ✨ Keep going if you feel like it.";
+      if (gameArea.children.length === 0) {
+        gameMessage.textContent = "All popped! Tap “Make new bubbles” to play again. 💗";
+      }
+    }
+
+    function makeBubbles() {
+      gameArea.replaceChildren();
+      score = 0;
+      scoreElement.textContent = "0";
+      gameMessage.textContent = "No timer, no pressure. Just pop!";
+      const count = 12;
+      for (let i = 0; i < count; i += 1) {
+        const bubble = document.createElement("button");
+        bubble.type = "button";
+        bubble.className = "bubble";
+        bubble.setAttribute("aria-label", "Pop bubble " + (++bubbleId));
+        const left = 3 + Math.random() * 88;
+        const top = 4 + Math.random() * 68;
+        bubble.style.left = left + "%";
+        bubble.style.top = top + "%";
+        bubble.style.animationDelay = (Math.random() * 1.5) + "s";
+        bubble.addEventListener("click", popBubble);
+        gameArea.appendChild(bubble);
+      }
+    }
+   document.getElementById("newGameButton").addEventListener("click", makeBubbles);
+    makeBubbles();
+
+    // Compliments: cycles through the notes supplied for this page.
+    const compliments = [
+      "Tu bohot samajhdar hai. 💗",
+      "Tu bohot loyal hai, aur trustworthy bhi.",
+      "Mene hi galat kiya jo kiya. I know that.",
+      "I hope aaj tere face pe ek cute si smile aaye. 🌷",
+      "You deserve happiness, peace and good things."
+    ];
+    let complimentIndex = 0;
+    document.getElementById("complimentButton").addEventListener("click", () => {
+      complimentIndex = (complimentIndex + 1) % compliments.length;
+      document.getElementById("complimentText").textContent = compliments[complimentIndex];
+    });
+
+    // Gift: opens once, then can be tapped again to hide/show the note.
+    const giftButton = document.getElementById("giftButton");
+    const finalMessage = document.getElementById("finalMessage");
+    giftButton.addEventListener("click", () => {
+      const isOpen = finalMessage.classList.toggle("show");
+      giftButton.classList.toggle("open", isOpen);
+      giftButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    // Music starts only after the visitor taps the visible music button (browser requirement).
+    const music = document.getElementById("backgroundMusic");
+    const musicButton = document.getElementById("musicButton");
+    musicButton.addEventListener("click", async () => {
+      if (music.paused) {
+        try {
+          await music.play();
+          musicButton.textContent = "♫ Pause music";
+          musicButton.setAttribute("aria-label", "Pause background music");
+        } catch (error) {
+          musicButton.textContent = "♫ Try music again";
+          musicButton.setAttribute("aria-label", "Try playing background music again");
+          alert("Music couldn't start. Make sure music.mp3 is uploaded in the same folder as this HTML file.");
+        }
+      } else {
+        music.pause();
+        musicButton.textContent = "♫ Play music";
+        musicButton.setAttribute("aria-label", "Play background music");
+      }
+    });
+  </script>
+</body>
+</html>
